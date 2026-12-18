@@ -1,6 +1,5 @@
-﻿@model PagedList.IPagedList<ContosoUniversity.Models.Student>
-@using PagedList.Mvc;
-<link href="~/Content/PagedList.css" rel="stylesheet" type="text/css" />
+﻿@model IEnumerable<ContosoUniversity.Models.Student>
+<link href="~/css/PagedList.css" rel="stylesheet" type="text/css" />
 
 @{
     ViewBag.Title = "Students";
@@ -57,7 +56,34 @@
 
 </table>
 <br />
-Page @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber) of @Model.PageCount
+Page @(ViewBag.PageCount < ViewBag.PageNumber ? 0 : ViewBag.PageNumber) of @ViewBag.PageCount
 
-@Html.PagedListPager(Model, page => Url.Action("Index",
-    new { page, sortOrder = ViewBag.CurrentSort, currentFilter = ViewBag.CurrentFilter }))
+<ul class="pagination">
+    @if (ViewBag.PageNumber > 1)
+    {
+        <li><a href="@Url.Action("Index", "Students", new { page = (int)ViewBag.PageNumber - 1, sortOrder = ViewBag.Currentsort, currentFilter = ViewBag.CurrentFilter })">&laquo;</a></li>
+    }
+    else
+    {
+        <li class="disabled"><span>&laquo;</span></li>
+    }
+    @for (int i = 1; i <= ViewBag.PageCount; i++)
+    {
+        if (i == (int)ViewBag.PageNumber)
+        {
+            <li class="active"><span>@i</span></li>
+        }
+        else
+        {
+            <li><a href="@Url.Action("Index", "Students", new { page = i, sortOrder = ViewBag.Currentsort, currentFilter = ViewBag.CurrentFilter })">@i</a></li>
+        }
+    }
+    @if (ViewBag.PageNumber < ViewBag.PageCount)
+    {
+        <li><a href="@Url.Action("Index", "Students", new { page = (int)ViewBag.PageNumber + 1, sortOrder = ViewBag.Currentsort, currentFilter = ViewBag.CurrentFilter })">&raquo;</a></li>
+    }
+    else
+    {
+        <li class="disabled"><span>&raquo;</span></li>
+    }
+</ul>

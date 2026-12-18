@@ -1,4 +1,4 @@
-﻿using System.Data.Entity;
+using System.Data.Entity;
 using System.Data.Entity.SqlServer;
 
 namespace ContosoUniversity.DAL
@@ -8,6 +8,8 @@ namespace ContosoUniversity.DAL
         public SchoolConfiguration()
         {
             SetExecutionStrategy("System.Data.SqlClient", () => new SqlAzureExecutionStrategy());
+            AddInterceptor(new SchoolInterceptorTransientErrors());
+            AddInterceptor(new SchoolInterceptorLogging());
         }
     }
 }

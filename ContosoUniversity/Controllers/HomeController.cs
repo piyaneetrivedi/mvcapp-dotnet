@@ -1,17 +1,20 @@
-﻿using ContosoUniversity.DAL;
+using ContosoUniversity.DAL;
 using ContosoUniversity.ViewModels;
+using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.Web.Mvc;
 
 namespace ContosoUniversity.Controllers
 {
     public class HomeController : Controller
     {
+        private readonly SchoolContext db;
 
-        private SchoolContext db = new SchoolContext();
+        public HomeController(SchoolContext db)
+        {
+            this.db = db;
+        }
 
         public ActionResult Index()
         {
@@ -38,10 +41,10 @@ namespace ContosoUniversity.Controllers
             return View();
         }
 
-        protected override void Dispose(bool disposing)
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public IActionResult Error()
         {
-            db.Dispose();
-            base.Dispose(disposing);
+            return View();
         }
     }
 }
