@@ -1,0 +1,22 @@
+services:
+  contosouniversity:
+    image: contosouniversity:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      DOTNET_RUNNING_IN_CONTAINER: "true"
+      DOTNET_GCHeapHardLimitPercent: "75"
+      ConnectionStrings__SchoolDB: ${ConnectionStrings__SchoolDB:?set ConnectionStrings__SchoolDB (the database connection string)}
+    volumes:
+      - app-logs:/app/logs
+      - app-config:/app/config
+    stop_grace_period: 30s
+
+volumes:
+  app-logs:
+  app-config:
